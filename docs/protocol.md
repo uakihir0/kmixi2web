@@ -289,7 +289,9 @@ buttons and uses `can_view_results` to decide whether to show the results
 the chosen `PollOption`, not its position in the list — and `VotePollResponse`
 returns the updated `poll` (1). Polls are created through
 `CreatePostRequest.poll` (18), a `CreatePollParams` with `options` (1) and
-optional `duration_seconds` (2), which is not modeled yet.
+optional `duration_seconds` (2). The web client offers 2 to 4 options of up to
+25 characters each and a duration of 3 hours, 24 hours (default), 3 days, or
+7 days, and does not combine a poll with media.
 
 `PostReactionType` values are non-contiguous: unknown `0`, reply `100`, repost
 `101`, quote `102`, like `200`, and bookmark `201`. The client uses the same

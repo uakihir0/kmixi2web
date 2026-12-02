@@ -84,6 +84,25 @@ class CreatePostRequest(
     var maskCaption: String? = null,
     @ProtoNumber(12)
     var publishingType: PostPublishingType? = null,
+    /** Poll to attach to the new post. The web client does not combine it with media. */
+    @ProtoNumber(18)
+    var poll: CreatePollParams? = null,
+)
+
+/**
+ * Poll settings for [CreatePostRequest.poll] (field 18).
+ *
+ * The web client offers 2 to 4 options of up to 25 characters each, and a
+ * duration of 3 hours, 24 hours (default), 3 days, or 7 days.
+ */
+@Serializable
+@JsExport
+class CreatePollParams(
+    @ProtoNumber(1)
+    var options: List<String> = emptyList(),
+    /** Seconds until the poll closes. */
+    @ProtoNumber(2)
+    var durationSeconds: Int? = null,
 )
 
 @Serializable
