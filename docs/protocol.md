@@ -137,6 +137,8 @@ follow-related values use the 100 range, post activity uses the 200 range,
 community activity uses the 300 range, and event activity uses the 400 range.
 The client uses a custom serializer so values such as reply `204`, mention
 `205`, and reaction `206` are not encoded as Kotlin enum ordinals.
+Poll end `207` is delivered when the poll attached to `post_id` closes; in
+the observed notifications the issuer is the author of that post.
 
 ### Personas
 

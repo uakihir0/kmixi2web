@@ -363,6 +363,27 @@ class ProtoWireTest {
     }
 
     @Test
+    fun notificationResponseDecodesPollEndActivityType() {
+        val decoded = proto.decodeFromByteArray(
+            GetNotificationsResponse.serializer(),
+            bytes(
+                0x0A, 0x0C,
+                0x08, 0xCF, 0x01,
+                0x1A, 0x01, 0x74,
+                0x22, 0x01, 0x69,
+                0x2A, 0x01, 0x70,
+            ),
+        )
+
+        val notification = decoded.notifications.single()
+        assertEquals(NotificationActivityType.POLL_END, notification.activityType)
+        assertEquals(207, notification.activityType.code)
+        assertEquals("t", notification.timeSeriesId)
+        assertEquals("i", notification.issuerId)
+        assertEquals("p", notification.postId)
+    }
+
+    @Test
     fun badgeCountResponseDecodesPackedUnreadList() {
         val decoded = proto.decodeFromByteArray(
             GetBadgeCountResponse.serializer(),

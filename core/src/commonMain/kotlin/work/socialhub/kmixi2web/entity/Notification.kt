@@ -26,6 +26,7 @@ enum class NotificationActivityType(
     REPLY(204),
     MENTION(205),
     REACTION(206),
+    POLL_END(207),
     COMMUNITY_JOIN_REQUEST(300),
     COMMUNITY_JOIN_ACCEPT(301),
     COMMUNITY_INVITATION(310),
