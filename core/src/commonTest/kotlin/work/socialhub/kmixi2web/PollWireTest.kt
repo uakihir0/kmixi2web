@@ -1,5 +1,7 @@
 package work.socialhub.kmixi2web
 
+import work.socialhub.kmixi2web.api.request.CreatePollParams
+import work.socialhub.kmixi2web.api.request.CreatePostRequest
 import work.socialhub.kmixi2web.api.request.VotePollRequest
 import work.socialhub.kmixi2web.api.response.GetPostResponse
 import work.socialhub.kmixi2web.api.response.VotePollResponse
@@ -59,6 +61,29 @@ class PollWireTest {
         )
 
         assertNull(decoded.post?.poll)
+    }
+
+    @Test
+    fun createPostRequestEncodesPoll() {
+        // field 18 = CreatePollParams { options: ["a", "b"], duration_seconds: 86400 }
+        val encoded = wireProto.encodeToByteArray(
+            CreatePostRequest.serializer(),
+            CreatePostRequest(
+                text = "",
+                poll = CreatePollParams(options = listOf("a", "b"), durationSeconds = 86400),
+            ),
+        )
+
+        assertContentEquals(
+            bytes(
+                0x0A, 0x00,
+                0x92, 0x01, 0x0A,
+                0x0A, 0x01, 0x61,
+                0x0A, 0x01, 0x62,
+                0x10, 0x80, 0xA3, 0x05,
+            ),
+            encoded,
+        )
     }
 
     @Test
